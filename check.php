@@ -5,7 +5,6 @@
 <title>ＰＨＰ基礎</title>
 </head>
 <body>
-  <?php
       $nickname=$_POST['nickname'];
       $email=$_POST['email'];
       $goiken=$_POST['goiken'];
