@@ -16,5 +16,7 @@
 <a href="member_list.php">会員一覧表示</a>
 <br><br><br>
 <a href="member_select.html">会員検索</a>
+<br><br><br>
+<a href="member_delete.html">会員削除</a>
 </body>
 </html>
