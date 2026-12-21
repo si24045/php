@@ -1,26 +1,48 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<title>ＰＨＰ基礎</title>
+<meta charset="UTF-8">
+<title>会員登録</title>
 </head>
 <body>
 <?php
-$nickname=$_POST['nickname'];
+$name=$_POST['name'];
+$pass=$_POST['pass'];
 $email=$_POST['email'];
-$goiken=$_POST['goiken'];
-$nickname= htmlspecialchars($nickname);
-$email= htmlspecialchars($email);
-$goiken= htmlspecialchars($goiken);
+$address=$_POST['address'];
 
-print $nickname;
-print '様<br>';
-print 'ご意見ありがとうございました<br>';
-print '頂いたご意見『';
-print $goiken;
-print ']<br>';
+$name= htmlspecialchars($name);
+$pass= htmlspecialchars($pass);
+$email= htmlspecialchars($email);
+$address= htmlspecialchars($address);
+
+$dbh=new PDO('sqlite:kadai.db');
+$dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$dbh->exec('CREATE TABLE IF NOT EXISTS member(id INTEGER PRIMARY KEY,name TEXT,pass TEXT,email TEXT,address TEXT)');
+
+$sql='INSERT INTO member(name,pass,email,address)VALUES(?,?,?,?)';
+$stmt=$dbh->prepare($sql);
+$data[]=$name;
+$data[]=$pass;
+$data[]=$email;
+$data[]=$address;
+$stmt->execute($data);
+
+$dbh=null;
+
+print '下記内容で登録しました。<br>';
+print '<br>';
+print '氏名：';
+print $name;
+print '<br>';
+print 'パスワード：';
+print $pass;
+print '<br>';
+print 'メールアドレス：';
 print $email;
-print 'にメールを送りましたのでご確認ください。';
+print '<br>';
+print '住所：';
+print $address;
 ?>
 </body>
 </html>

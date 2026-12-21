@@ -1,22 +1,38 @@
-$dbh=new PDO('sqlite:phpkiso.db');
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>会員一覧</title>
+</head>
+<body>
+<?php
+$dbh=new PDO('sqlite:kadai.db');
 $dbh->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$dbh->exec('CREATE TABLE IF NOT EXISTS anketo(id INTEGER PRIMARY KEY,nickname TEXT,email TEXT,goiken TEXT)');
-$sql='SELECT * FROM anketo';
+$dbh->exec('CREATE TABLE IF NOT EXISTS member(id INTEGER PRIMARY KEY,name TEXT,pass TEXT,email TEXT,address TEXT)');
+
+$sql='SELECT * FROM member';
 $stmt=$dbh->prepare($sql);
 $stmt->execute();
+
 while(1)
 {
     $rec=$stmt->fetch(PDO::FETCH_ASSOC);
     if($rec==false)
-{
-    break;
+    {
+        break;
+    }
+    print $rec['id'];
+    print '    ';
+    print $rec['name'];
+    print '    ';
+    print $rec['email'];
+    print '    ';
+    print $rec['address'];
+    print '<br><br>';
 }
-print $rec['id'];
-print ' ';
-print $rec['nickname'];
-print ' ';
-print $rec['email'];
-print ' ';
-print $rec['goiken'];
-print '<br><br>';
-}
+$dbh=null;
+?>
+<br>
+<a href="index.php">メニューに戻る</a>
+</body>
+</html>

@@ -1,28 +1,41 @@
-<!doctype html">
+<!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>ＰＨＰ基礎</title>
+<title>会員登録</title>
 </head>
 <body>
-
 <?php
-$nickname=$_POST['nickname'];
+$name=$_POST['name'];
+$pass=$_POST['pass'];
 $email=$_POST['email'];
-$goiken=$_POST['goiken'];
+$address=$_POST['address'];
 
-$nickname= htmlspecialchars($nickname);
+$name= htmlspecialchars($name);
+$pass= htmlspecialchars($pass);
 $email= htmlspecialchars($email);
-$goiken= htmlspecialchars($goiken);
-if($nickname=='')
+$address= htmlspecialchars($address);
+
+if($name=='')
 {
-    print 'ニックネームが入力されていません。<br>';
+    print '会員名が入力されていません。<br>';
 }
 else
 {
     print 'ようこそ';
-    print $nickname;
+    print $name;
     print '様';
+    print '<br>';
+}
+
+if($pass=='')
+{
+    print 'パスワードが入力されていません。<br>';
+}
+else
+{
+    print 'パスワード:';
+    print $pass;
     print '<br>';
 }
 
@@ -30,42 +43,41 @@ if($email=='')
 {
     print 'メールアドレスが入力されていません。<br>';
 }
-else {
-
+else
+{
     print 'メールアドレス:';
     print $email;
     print '<br>';
 }
 
-if($goiken=='')
+if($address=='')
 {
-    print 'ご意見が入力されていません。<br>';
-}
-
-else
-{
-    print 'ご意見[';
-    print $goiken;
-    print '] <br>';
-}
-
-if($nickname==''||$email==''||$goiken=='')
-{
-    print'<form>';
-    print'<input type="button" onclick="history.back()" value="戻る">';
-    print'</form>';
+    print '住所が入力されていません。<br>';
 }
 else
 {
-    print'<form method="post" action="thanks.php">';
-    print'<input name="nickname" type="hidden" value="'.$nickname.'">';
-    print'<input name="email" type="hidden" value="'.$email.'">';
-    print'<input name="goiken" type="hidden" value="'.$goiken.'">';
+    print '住所:';
+    print $address;
+    print '<br>';
 }
-?>
-    print'<input type="button" onclick="history.back()" value="戻る">';
-    print'<input type="submit" value="OK">';
-    print'</form>';
+
+if($name==''||$pass==''||$email==''||$address=='')
+{
+    print '<form>';
+    print '<input type="button" onclick="history.back()" value="戻る">';
+    print '</form>';
+}
+else
+{
+    print '<form method="post" action="member_add_done.php">';
+    print '<input name="name" type="hidden" value="'.$name.'">';
+    print '<input name="pass" type="hidden" value="'.$pass.'">';
+    print '<input name="email" type="hidden" value="'.$email.'">';
+    print '<input name="address" type="hidden" value="'.$address.'">';
+    print '<input type="button" onclick="history.back()" value="戻る">';
+    print '<input type="submit" value="OK">';
+    print '</form>';
+}
 ?>
 </body>
 </html>
